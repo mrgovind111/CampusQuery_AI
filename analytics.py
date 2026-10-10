@@ -1,8 +1,11 @@
 import json
 import os
+from datetime import datetime
 
 LOG_FILE = "data/question_log.json"
 FEEDBACK_FILE = "data/feedback_log.json"
+LOGIN_FILE = "data/logins.json"
+ADMISSION_FILE = "data/admissions.json"
 
 
 def _ensure_data_dir():
@@ -72,10 +75,9 @@ def get_feedback_stats():
 
 def clear_feedback():
     _save_json(FEEDBACK_FILE, [])
+
+
 # ---------------- Admission Enquiries ----------------
-ADMISSION_FILE = "data/admissions.json"
-
-
 def log_admission(name, phone, email, course, message):
     _ensure_data_dir()
     entries = _load_json(ADMISSION_FILE)
@@ -95,3 +97,24 @@ def get_admissions():
 
 def clear_admissions():
     _save_json(ADMISSION_FILE, [])
+
+
+# ---------------- Student Logins ----------------
+def log_login(name, phone, email):
+    _ensure_data_dir()
+    entries = _load_json(LOGIN_FILE)
+    entries.append({
+        "name": name,
+        "phone": phone,
+        "email": email,
+        "time": datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+    })
+    _save_json(LOGIN_FILE, entries)
+
+
+def get_logins():
+    return _load_json(LOGIN_FILE)
+
+
+def clear_logins():
+    _save_json(LOGIN_FILE, [])

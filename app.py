@@ -6,7 +6,8 @@ from chatbot import answer_question
 from analytics import (
     get_stats, clear_logs,
     log_feedback, get_feedback_stats, clear_feedback,
-    log_admission, get_admissions, clear_admissions
+    log_admission, get_admissions, clear_admissions,
+    log_login, get_logins, clear_logins
 )
 
 # ---------------- PAGE CONFIG ----------------
@@ -23,8 +24,11 @@ if "logged_in" not in st.session_state:
 if "student_name" not in st.session_state:
     st.session_state.student_name = ""
 
-if "student_regno" not in st.session_state:
-    st.session_state.student_regno = ""
+if "student_phone" not in st.session_state:
+    st.session_state.student_phone = ""
+
+if "student_email" not in st.session_state:
+    st.session_state.student_email = ""
 
 if not st.session_state.logged_in:
     st.markdown("""
@@ -60,16 +64,49 @@ if not st.session_state.logged_in:
 
     with st.form("login_form"):
         login_name = st.text_input("👤 Full Name")
-        login_regno = st.text_input("🆔 Register Number")
+        login_phone = st.text_input("📞 Phone Number")
+        login_email = st.text_input("📧 Gmail Address")
         submit_login = st.form_submit_button("🔓 Log In")
 
         if submit_login:
-            if not login_name.strip() or not login_regno.strip():
-                st.error("Please enter both Name and Register Number.")
+            errors = []
+
+            # Name check
+            if not login_name.strip():
+                errors.append("Name cannot be empty.")
+            elif len(login_name.strip()) < 3:
+                errors.append("Name must be at least 3 characters.")
+
+            # Phone check
+            if not login_phone.strip():
+                errors.append("Phone Number cannot be empty.")
+            elif not login_phone.strip().isdigit():
+                errors.append("Phone Number must contain only digits.")
+            elif len(login_phone.strip()) != 10:
+                errors.append("Phone Number must be exactly 10 digits.")
+
+            # Gmail check
+            import re
+            email_pattern = r"^[a-zA-Z0-9._%+-]+@gmail\.com$"
+            if not login_email.strip():
+                errors.append("Gmail cannot be empty.")
+            elif not re.match(email_pattern, login_email.strip().lower()):
+                errors.append("Please enter a valid Gmail address (e.g., name@gmail.com).")
+
+            # Show errors or log in
+            if errors:
+                for e in errors:
+                    st.error(e)
             else:
+                log_login(
+                    login_name.strip(),
+                    login_phone.strip(),
+                    login_email.strip().lower()
+                )
                 st.session_state.logged_in = True
                 st.session_state.student_name = login_name.strip()
-                st.session_state.student_regno = login_regno.strip()
+                st.session_state.student_phone = login_phone.strip()
+                st.session_state.student_email = login_email.strip().lower()
                 st.rerun()
 
     st.stop()
@@ -356,7 +393,7 @@ footer {visibility: hidden;}
 st.markdown(f"""
 <div class="banner">
     <h1>🎓 Sindhi College Chatbot</h1>
-    <p>Welcome, {st.session_state.student_name} ({st.session_state.student_regno})</p>
+    <p>Welcome, {st.session_state.student_name}</p>
 </div>
 """, unsafe_allow_html=True)
 
@@ -386,12 +423,14 @@ st.markdown(
 
 # ---------------- SIDEBAR ----------------
 with st.sidebar:
-    st.markdown(f"**👤 Logged in as:** {st.session_state.student_name}")
-    st.markdown(f"**🆔 Reg No:** {st.session_state.student_regno}")
+    st.markdown(f"**👤 {st.session_state.student_name}**")
+    st.markdown(f"📞 {st.session_state.student_phone}")
+    st.markdown(f"📧 {st.session_state.student_email}")
     if st.button("🚪 Log Out"):
         st.session_state.logged_in = False
         st.session_state.student_name = ""
-        st.session_state.student_regno = ""
+        st.session_state.student_phone = ""
+        st.session_state.student_email = ""
         st.session_state.messages = []
         st.rerun()
 
@@ -489,6 +528,27 @@ with st.sidebar:
         if st.button("🗑️ Clear Admission Enquiries"):
             clear_admissions()
             st.success("Admission enquiries cleared.")
+
+        st.divider()
+        st.markdown("**👥 Student Logins**")
+
+        logins = get_logins()
+        st.write(f"Total logins: {len(logins)}")
+
+        if logins:
+            for i, entry in enumerate(reversed(logins[-15:]), 1):
+                st.write(
+                    f"{i}. **{entry.get('name','')}** — "
+                    f"{entry.get('phone','')} — "
+                    f"{entry.get('email','')} — "
+                    f"_{entry.get('time','')}_"
+                )
+        else:
+            st.info("No logins yet.")
+
+        if st.button("🗑️ Clear Login History"):
+            clear_logins()
+            st.success("Login history cleared.")
 
         st.divider()
         st.markdown("**📈 Question Analytics**")
