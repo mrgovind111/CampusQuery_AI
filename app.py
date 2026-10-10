@@ -16,6 +16,64 @@ st.set_page_config(
     layout="centered"
 )
 
+# ---------------- STUDENT LOGIN ----------------
+if "logged_in" not in st.session_state:
+    st.session_state.logged_in = False
+
+if "student_name" not in st.session_state:
+    st.session_state.student_name = ""
+
+if "student_regno" not in st.session_state:
+    st.session_state.student_regno = ""
+
+if not st.session_state.logged_in:
+    st.markdown("""
+    <style>
+    .login-box {
+        max-width: 420px;
+        margin: 60px auto 20px auto;
+        padding: 32px 28px;
+        border-radius: 18px;
+        background: white;
+        box-shadow: 0 12px 40px rgba(30,58,138,0.18);
+        border-top: 6px solid #3b82f6;
+        text-align: center;
+    }
+    .login-box h2 {
+        color: #1e3a8a;
+        margin-bottom: 6px;
+    }
+    .login-box p {
+        color: #64748b;
+        margin-bottom: 0;
+        font-size: 14px;
+    }
+    </style>
+    """, unsafe_allow_html=True)
+
+    st.markdown("""
+    <div class="login-box">
+        <h2>🎓 Sindhi College Chatbot</h2>
+        <p>Please log in to continue</p>
+    </div>
+    """, unsafe_allow_html=True)
+
+    with st.form("login_form"):
+        login_name = st.text_input("👤 Full Name")
+        login_regno = st.text_input("🆔 Register Number")
+        submit_login = st.form_submit_button("🔓 Log In")
+
+        if submit_login:
+            if not login_name.strip() or not login_regno.strip():
+                st.error("Please enter both Name and Register Number.")
+            else:
+                st.session_state.logged_in = True
+                st.session_state.student_name = login_name.strip()
+                st.session_state.student_regno = login_regno.strip()
+                st.rerun()
+
+    st.stop()
+
 # ---------------- CUSTOM CSS ----------------
 st.markdown("""
 <style>
@@ -34,7 +92,6 @@ footer {visibility: hidden;}
     background-color: #ffffff;
 }
 
-/* Force background on Streamlit's wrapper elements */
 [data-testid="stAppViewContainer"] {
     background:
         linear-gradient(rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.94)),
@@ -45,23 +102,11 @@ footer {visibility: hidden;}
     background-attachment: fixed !important;
 }
 
-[data-testid="stHeader"] {
-    background: transparent !important;
-}
+[data-testid="stHeader"] { background: transparent !important; }
+[data-testid="stToolbar"] { background: transparent !important; }
+.main { background: transparent !important; }
+.block-container { background: transparent !important; }
 
-[data-testid="stToolbar"] {
-    background: transparent !important;
-}
-
-.main {
-    background: transparent !important;
-}
-
-.block-container {
-    background: transparent !important;
-}
-
-/* Glassmorphism banner */
 .banner {
     background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 60%, #60a5fa 100%);
     padding: 35px 20px;
@@ -112,7 +157,6 @@ footer {visibility: hidden;}
     30% { transform: translateY(-6px); opacity: 1; }
 }
 
-/* Welcome card */
 .card {
     background: rgba(255, 255, 255, 0.92);
     padding: 20px;
@@ -130,7 +174,6 @@ footer {visibility: hidden;}
     border-left: 5px solid #1e3a8a;
 }
 
-/* Sidebar titles */
 .sidebar-title {
     display: flex;
     align-items: center;
@@ -145,7 +188,6 @@ footer {visibility: hidden;}
     border-left: 4px solid #3b82f6;
 }
 
-/* Animated buttons */
 .stButton > button {
     width: 100%;
     border-radius: 10px;
@@ -168,7 +210,6 @@ footer {visibility: hidden;}
     transform: translateY(0) scale(0.99);
 }
 
-/* Rounded chat bubbles */
 .stChatMessage {
     border-radius: 16px !important;
     padding: 12px 16px;
@@ -178,7 +219,6 @@ footer {visibility: hidden;}
     background: rgba(255, 255, 255, 0.95);
 }
 
-/* BLACK chat input with WHITE text */
 .stChatInputContainer textarea {
     border-radius: 12px !important;
     border: 1.5px solid #1e293b !important;
@@ -187,35 +227,29 @@ footer {visibility: hidden;}
     font-weight: 500;
     transition: all 0.2s ease;
 }
-
 .stChatInputContainer textarea::placeholder {
     color: #cbd5e1 !important;
     opacity: 0.9;
 }
-
 .stChatInputContainer textarea:focus {
     border-color: #3b82f6 !important;
     box-shadow: 0 0 0 3px rgba(59,130,246,0.25);
     background: #000000 !important;
     color: #ffffff !important;
 }
-
 .stChatInputContainer {
     background: #000000 !important;
     border-radius: 14px !important;
     padding: 4px !important;
 }
-
 .stChatInputContainer button {
     background: #3b82f6 !important;
     color: white !important;
 }
-
 .stChatInputContainer button:hover {
     background: #1e3a8a !important;
 }
 
-/* Custom scrollbar */
 ::-webkit-scrollbar { width: 8px; height: 8px; }
 ::-webkit-scrollbar-track { background: #f1f5f9; border-radius: 10px; }
 ::-webkit-scrollbar-thumb {
@@ -224,7 +258,6 @@ footer {visibility: hidden;}
 }
 ::-webkit-scrollbar-thumb:hover { background: #1e3a8a; }
 
-/* Admission form card */
 .form-card {
     background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
     padding: 20px 24px;
@@ -238,7 +271,6 @@ footer {visibility: hidden;}
 .form-card h2 { margin: 0; font-size: 24px; color: white; }
 .form-subtitle { margin-top: 6px; font-size: 14px; color: #e0e7ff; }
 
-/* Form inputs */
 .stTextInput > div > div > input,
 .stTextArea > div > div > textarea,
 .stSelectbox > div > div > div {
@@ -252,7 +284,6 @@ footer {visibility: hidden;}
     box-shadow: 0 0 0 3px rgba(59,130,246,0.15);
 }
 
-/* Submit button */
 .stFormSubmitButton > button {
     width: 100%;
     background: linear-gradient(135deg, #3b82f6 0%, #1e3a8a 100%);
@@ -269,7 +300,6 @@ footer {visibility: hidden;}
     box-shadow: 0 8px 20px rgba(59,130,246,0.5);
 }
 
-/* Stats bar */
 .stats-bar {
     display: flex;
     justify-content: space-around;
@@ -284,7 +314,6 @@ footer {visibility: hidden;}
 .stats-bar div { text-align: center; font-size: 13px; color: #1e3a8a; }
 .stats-bar b { display: block; font-size: 20px; color: #1e3a8a; }
 
-/* Rotating hint */
 .rotating-hint {
     text-align: center;
     color: #1e293b;
@@ -297,7 +326,6 @@ footer {visibility: hidden;}
     text-shadow: 0 1px 2px rgba(255,255,255,0.8);
 }
 
-/* Suggestion chips */
 .chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; margin-bottom: 12px; }
 .chip {
     background: #eff6ff;
@@ -310,7 +338,6 @@ footer {visibility: hidden;}
 }
 .chip:hover { background: #dbeafe; border-color: #3b82f6; transform: translateY(-1px); }
 
-/* Typing dots */
 .typing-dots span {
     display: inline-block;
     width: 8px;
@@ -326,10 +353,10 @@ footer {visibility: hidden;}
 """, unsafe_allow_html=True)
 
 # ---------------- BANNER ----------------
-st.markdown("""
+st.markdown(f"""
 <div class="banner">
     <h1>🎓 Sindhi College Chatbot</h1>
-    <p>AI-Powered Student Assistant • Kempapura, Hebbal, Bengaluru</p>
+    <p>Welcome, {st.session_state.student_name} ({st.session_state.student_regno})</p>
 </div>
 """, unsafe_allow_html=True)
 
@@ -359,6 +386,17 @@ st.markdown(
 
 # ---------------- SIDEBAR ----------------
 with st.sidebar:
+    st.markdown(f"**👤 Logged in as:** {st.session_state.student_name}")
+    st.markdown(f"**🆔 Reg No:** {st.session_state.student_regno}")
+    if st.button("🚪 Log Out"):
+        st.session_state.logged_in = False
+        st.session_state.student_name = ""
+        st.session_state.student_regno = ""
+        st.session_state.messages = []
+        st.rerun()
+
+    st.divider()
+
     st.markdown('<div class="sidebar-title">🏫 College Information</div>', unsafe_allow_html=True)
     st.write("📍 #33/2B, Kempapura, Hebbal, Bengaluru - 560024")
     st.write("📞 080 - 2363 7543 / 44")
@@ -472,9 +510,9 @@ with st.sidebar:
             st.info("No feedback data yet.")
 
 # ---------------- BOT GREETING ----------------
-st.markdown("""
+st.markdown(f"""
 <div class="card">
-    <b>👋 Hi! I'm the Sindhi College assistant.</b><br>
+    <b>👋 Hi {st.session_state.student_name}! I'm the Sindhi College assistant.</b><br>
     Ask me anything about our college — courses, admission,
     facilities, staff, or academics. I will give you accurate
     answers from our official college data.
