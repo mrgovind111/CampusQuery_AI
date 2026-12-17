@@ -1,4 +1,4 @@
-# SINDHI COLLEGE CHATBOT
+# CAMPUSQUERY AI
 ## An AI-Powered Student Assistant
 
 ---
@@ -31,7 +31,7 @@ Class: [Your Class and Section]
 
 ## ABSTRACT
 
-The Sindhi College Chatbot is an AI-powered web application designed to help
+CampusQuery AI is an AI-powered web application designed to help
 students, parents, and prospective applicants get instant answers to common
 questions about Sindhi College, Bengaluru. The chatbot combines rule-based
 keyword matching with a free large language model (Groq's GPT-OSS-120B) and a
@@ -45,7 +45,7 @@ system provides answers about courses, admission, facilities, staff details,
 location, and academic topics, while maintaining a zero-cost operation using
 free-tier services.
 
-The chatbot also includes an admin dashboard for tracking frequently asked
+CampusQuery AI also includes an admin dashboard for tracking frequently asked
 questions and collecting student feedback, making it useful for the college
 administration as well.
 
@@ -65,11 +65,12 @@ load significantly.
 
 Sindhi College has an active online presence but no conversational interface for
 student queries. Students often wait for office hours or search through multiple
-web pages. An AI-powered chatbot solves this problem with a single interface.
+web pages. An AI-powered chatbot like CampusQuery AI solves this problem with a
+single interface.
 
 ### 1.3 Problem Statement
 
-To design and develop a chatbot for Sindhi College that:
+To design and develop CampusQuery AI for Sindhi College that:
 
 - Answers student queries accurately and instantly
 - Uses the college's real information (not guessed answers)

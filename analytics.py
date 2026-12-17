@@ -24,6 +24,7 @@ def _load_json(path):
 
 
 def _save_json(path, data):
+    _ensure_data_dir()
     with open(path, "w", encoding="utf-8") as f:
         json.dump(data, f, indent=2)
 

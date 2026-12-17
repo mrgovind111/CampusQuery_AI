@@ -51,6 +51,10 @@ def answer_question(question):
     q = q.replace("where can i find the college", "location")
     q = q.replace("what courses are available", "courses")
 
+    # ---------- GREETING (must come first, whole-word match) ----------
+    if q in ("hello", "hi", "hey", "hii", "hlo") or q.startswith(("hello ", "hi ", "hey ")):
+        return "Hello! 👋 Welcome to CampusQuery AI. How can I help you?"
+
     # College question
     if "where" in q or "location" in q or "address" in q or "located" in q:
         last_topic = "college"
@@ -289,45 +293,59 @@ It is an undergraduate degree related to computer applications and information t
 
 Class: BCA Final Year
 Academic Year: 2025-2026
-Role: Developer of this Sindhi College Chatbot project"""
-
-    elif "hello" in q or "hi" in q or "hey" in q:
-        return "Hello! 👋 Welcome to Sindhi College Chatbot. How can I help you?"
+Role: Developer of this CampusQuery AI project"""
 
     # If no FAQ answer matches, use AI
     else:
         return ask_ai(question)
 
 
-# ---------- AI FALLBACK (Groq) ----------
+# ---------- AI FALLBACK (OpenAI — replaced) ----------
 def ask_ai(question):
-    context = get_context(question)
+
+    api_key = os.getenv("OPENAI_API_KEY")
+
+    if not api_key:
+        return "AI service is not configured yet. Please use the college and student FAQ questions."
+
     try:
-        response = client.chat.completions.create(
-            model="openai/gpt-oss-120b",
-            messages=[
-                {
-                    "role": "system",
-                    "content": (
-                        "You are a helpful assistant for Sindhi College. "
-                        "Answer the question using ONLY the context below. "
-                        "If the answer is not in the context, reply exactly: "
-                        "'I do not have that information.'\n\n"
-                        f"Context:\n{context}"
-                    )
-                },
-                {"role": "user", "content": question}
-            ]
+        client = OpenAI(api_key=api_key)
+
+        response = client.responses.create(
+            model="gpt-5-mini",
+            input=f"""
+You are a helpful college student assistant.
+
+Answer the student's question clearly and simply.
+
+The student may ask about:
+- Python
+- Java
+- DBMS
+- SQL
+- Computer Networks
+- Artificial Intelligence
+- Machine Learning
+- HTML
+- CSS
+- Programming
+- General academic topics
+
+Student question:
+{question}
+"""
         )
-        return response.choices[0].message.content
+
+        return response.output_text
+
     except Exception:
-        return "Sorry, I could not reach the AI service right now."
+        return "The AI service is currently unavailable. Please try again later."
 
 
 # Test chatbot in PowerShell
 if __name__ == "__main__":
     print("======================================")
-    print("       SINDHI COLLEGE CHATBOT")
+    print("          CAMPUSQUERY AI")
     print("======================================")
     print("Type 'exit' to stop.")
     print()

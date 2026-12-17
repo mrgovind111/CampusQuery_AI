@@ -1,4 +1,4 @@
-# 🎓 Sindhi College Chatbot
+# 🎓 CampusQuery AI
 
 An AI-powered chatbot for Sindhi College, Bengaluru. Built with Streamlit, Groq AI, and a RAG (Retrieval-Augmented Generation) system that reads from a local college knowledge base.
 

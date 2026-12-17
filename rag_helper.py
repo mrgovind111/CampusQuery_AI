@@ -1,3 +1,5 @@
+import re
+
 # Load the college file once when the app starts
 with open("data/college_info.txt", "r", encoding="utf-8") as f:
     COLLEGE_TEXT = f.read()
@@ -8,11 +10,11 @@ CHUNKS = [c.strip() for c in COLLEGE_TEXT.split("\n\n") if c.strip()]
 
 def get_context(question):
     """Return the chunks most relevant to the question (simple keyword match)."""
-    q_words = set(question.lower().split())
+    q_words = set(re.findall(r"\w+", question.lower()))
 
     scored = []
     for chunk in CHUNKS:
-        chunk_words = set(chunk.lower().split())
+        chunk_words = set(re.findall(r"\w+", chunk.lower()))
         score = len(q_words & chunk_words)
         if score > 0:
             scored.append((score, chunk))

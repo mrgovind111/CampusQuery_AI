@@ -1,15 +1,15 @@
-# SINDHI COLLEGE CHATBOT — DEMO SCRIPT
+# CAMPUSQUERY AI — DEMO SCRIPT
 
 **Duration:** 5–7 minutes
 **Presenter:** [Your Name]
-**Project:** Sindhi College Chatbot — AI-Powered Student Assistant
+**Project:** CampusQuery AI — AI-Powered Student Assistant
 
 ---
 
 ## 1. OPENING (30 seconds)
 
 > "Good morning/afternoon, respected teachers. My name is [Your Name]
-> and my project is the **Sindhi College Chatbot** — an AI-powered
+> and my project is **CampusQuery AI** — an AI-powered
 > student assistant for our college.
 >
 > The goal of this project is to give students, parents, and
@@ -197,7 +197,7 @@ Show the file list:
 
 ## 8. CLOSING (30 seconds)
 
-> "To summarise — the Sindhi College Chatbot is a working AI
+> "To summarise — CampusQuery AI is a working AI
 > application that answers student queries accurately, at zero cost,
 > on any device. It demonstrates the combined use of large language
 > models, Retrieval-Augmented Generation, and cloud hosting.

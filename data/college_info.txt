@@ -155,4 +155,4 @@ Register Number: U18IP24S0011
 Class: BCA Final Year
 Academic Year: 2024-2027
 
-Govind is the developer of this Sindhi College Chatbot project.
+Govind is the developer of this CampusQuery AI project.

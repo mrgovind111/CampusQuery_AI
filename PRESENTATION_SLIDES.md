@@ -1,4 +1,4 @@
-# SINDHI COLLEGE CHATBOT — PRESENTATION SLIDES
+# CAMPUSQUERY AI — PRESENTATION SLIDES
 
 **Total slides:** 14
 **Duration:** 8–10 minutes
@@ -8,7 +8,7 @@
 
 ## SLIDE 1 — TITLE
 
-**Title:** Sindhi College Chatbot
+**Title:** CampusQuery AI
 **Subtitle:** An AI-Powered Student Assistant
 
 - Name: [Your Full Name]
