@@ -18,7 +18,7 @@ st.set_page_config(
     layout="centered"
 )
 
-# ---------------- STUDENT LOGIN ----------------
+# ---------------- STUDENT LOGIN (NEW UI/UX) ----------------
 if "logged_in" not in st.session_state:
     st.session_state.logged_in = False
 if "student_name" not in st.session_state:
@@ -31,32 +31,136 @@ if "student_email" not in st.session_state:
 if not st.session_state.logged_in:
     st.markdown("""
     <style>
-    .login-box {
-        max-width: 420px;
-        margin: 60px auto 20px auto;
-        padding: 32px 28px;
-        border-radius: 18px;
-        background: white;
-        box-shadow: 0 12px 40px rgba(30,58,138,0.18);
-        border-top: 6px solid #3b82f6;
-        text-align: center;
+    #MainMenu {visibility: hidden;}
+    footer {visibility: hidden;}
+    header {visibility: hidden;}
+
+    .stApp {
+        background: linear-gradient(135deg, #e0e7ff 0%, #f8fafc 50%, #dbeafe 100%) !important;
     }
-    .login-box h2 { color: #1e3a8a; margin-bottom: 6px; }
-    .login-box p { color: #64748b; margin-bottom: 0; font-size: 14px; }
+
+    .login-card {
+        max-width: 440px;
+        margin: 40px auto 20px auto;
+        padding: 36px 32px 28px 32px;
+        border-radius: 24px;
+        background: rgba(255, 255, 255, 0.85);
+        backdrop-filter: blur(16px);
+        box-shadow: 0 20px 50px rgba(30, 58, 138, 0.15),
+                    0 0 0 1px rgba(255, 255, 255, 0.6) inset;
+        text-align: center;
+        border-top: 6px solid #3b82f6;
+        animation: fadeInDown 0.7s ease-out;
+    }
+
+    .login-icon {
+        font-size: 42px;
+        margin-bottom: 8px;
+        display: inline-block;
+        filter: drop-shadow(0 4px 6px rgba(59, 130, 246, 0.3));
+    }
+
+    .login-card h2 {
+        color: #1e3a8a;
+        font-size: 28px;
+        font-weight: 800;
+        margin: 0 0 6px 0;
+        letter-spacing: -0.5px;
+    }
+
+    .login-card p {
+        color: #64748b;
+        font-size: 14px;
+        margin-bottom: 0;
+    }
+
+    .badge-row {
+        display: flex;
+        justify-content: center;
+        gap: 8px;
+        margin-top: 14px;
+        flex-wrap: wrap;
+    }
+    .badge {
+        background: #eff6ff;
+        color: #1e40af;
+        font-size: 11px;
+        font-weight: 600;
+        padding: 4px 10px;
+        border-radius: 20px;
+        border: 1px solid #bfdbfe;
+    }
+
+    .stTextInput > div > div > input {
+        border-radius: 12px !important;
+        border: 1.5px solid #cbd5e1 !important;
+        padding: 12px 14px !important;
+        font-size: 15px !important;
+        background: #ffffff !important;
+        transition: all 0.2s ease !important;
+    }
+    .stTextInput > div > div > input:focus {
+        border-color: #3b82f6 !important;
+        box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.15) !important;
+    }
+    .stTextInput label {
+        font-weight: 600 !important;
+        color: #334155 !important;
+        font-size: 13px !important;
+    }
+
+    div[data-testid="stForm"] {
+        max-width: 440px;
+        margin: 0 auto 30px auto;
+        padding: 24px 28px !important;
+        border-radius: 20px !important;
+        background: rgba(255, 255, 255, 0.9) !important;
+        box-shadow: 0 10px 30px rgba(30, 58, 138, 0.08) !important;
+        border: 1px solid rgba(203, 213, 225, 0.6) !important;
+    }
+
+    .stFormSubmitButton > button {
+        width: 100%;
+        background: linear-gradient(135deg, #3b82f6 0%, #1e3a8a 100%) !important;
+        color: white !important;
+        font-weight: 700 !important;
+        font-size: 15px !important;
+        border-radius: 12px !important;
+        padding: 12px !important;
+        border: none !important;
+        margin-top: 8px;
+        box-shadow: 0 6px 18px rgba(59, 130, 246, 0.35) !important;
+        transition: all 0.25s ease !important;
+    }
+    .stFormSubmitButton > button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 24px rgba(59, 130, 246, 0.5) !important;
+    }
+
+    @keyframes fadeInDown {
+        from { opacity: 0; transform: translateY(-20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
     </style>
     """, unsafe_allow_html=True)
 
     st.markdown("""
-    <div class="login-box">
-        <h2>🎓 CampusQuery AI</h2>
-        <p>Please log in to continue</p>
+    <div class="login-card">
+        <div class="login-icon">🎓</div>
+        <h2>CampusQuery AI</h2>
+        <p>Your AI-Powered College Student Assistant</p>
+        <div class="badge-row">
+            <span class="badge">🔒 Secure</span>
+            <span class="badge">⚡ Instant Answers</span>
+            <span class="badge">🤖 RAG Powered</span>
+        </div>
     </div>
     """, unsafe_allow_html=True)
 
     with st.form("login_form"):
-        login_name = st.text_input("👤 Full Name")
-        login_phone = st.text_input("📞 Phone Number")
-        login_email = st.text_input("📧 Gmail Address")
+        login_name = st.text_input("👤 Full Name", placeholder="e.g., Govind")
+        login_phone = st.text_input("📞 Phone Number", placeholder="10-digit mobile number")
+        login_email = st.text_input("📧 Gmail Address", placeholder="name@gmail.com")
         submit_login = st.form_submit_button("🔓 Log In")
 
         if submit_login:
@@ -92,7 +196,7 @@ if not st.session_state.logged_in:
 
     st.stop()
 
-# ---------------- CUSTOM CSS (SAFE - no external image forcing) ----------------
+# ---------------- CUSTOM CSS (MAIN APP) ----------------
 st.markdown("""
 <style>
 #MainMenu {visibility: hidden;}
