@@ -51,9 +51,18 @@ def answer_question(question):
     q = q.replace("where can i find the college", "location")
     q = q.replace("what courses are available", "courses")
 
-    # ---------- GREETING (must come first, whole-word match) ----------
+    # ---------- GREETING (whole-word match) ----------
     if q in ("hello", "hi", "hey", "hii", "hlo") or q.startswith(("hello ", "hi ", "hey ")):
         return "Hello! 👋 Welcome to CampusQuery AI. How can I help you?"
+
+    # ---------- PALLAVI RULE ----------
+    elif "pallavi" in q:
+        last_topic = "staff"
+        return """Pallavi is a faculty member at Sindhi College.
+
+Department: Computer Science
+Qualifications: MCA, M.Phil
+Contact: pallavi@sindhicollege.com"""
 
     # College question
     if "where" in q or "location" in q or "address" in q or "located" in q:
@@ -113,7 +122,7 @@ Admission is generally merit-based."""
         last_topic = "college"
         return "Sindhi College is NAAC Accredited with B++ Grade."
 
-    # ---------- STAFF RULES (must come BEFORE BCA rule) ----------
+    # ---------- STAFF RULES ----------
     elif ("hod" in q or "head" in q) and "bca" in q:
         last_topic = "staff"
         return """The HOD of BCA at Sindhi College is:
@@ -138,7 +147,7 @@ Admission is generally merit-based."""
 
     elif ("hod" in q or "head" in q) and "math" in q:
         last_topic = "staff"
-        return "The HOD of Mathematics at Sindhi College is Dr. Roopa R. Anogod (M.Sc, M.Phil, Ph.D)."
+        return "The HOD of Mathematics at Sindhi College is Dr. Roopa R. Anagod (M.Sc, M.Phil, Ph.D)."
 
     elif "hod" in q or "head of department" in q:
         last_topic = "staff"
@@ -148,7 +157,7 @@ Admission is generally merit-based."""
 • Commerce: Prof. Jayashree Tambad and Dr. Kariyanna S.
 • Management (BBA): Dr. Sashikala U. (Vice Principal)
 • English: Dr. K. Padmavathy
-• Mathematics: Dr. Roopa R. Anogod
+• Mathematics: Dr. Roopa R. Anagod
 • Physical Education & NCC: Lt. Shankara B. P. and Mrs. Prameela B. R."""
 
     elif "principal" in q or "pricipal" in q or "head of college" in q:
@@ -300,46 +309,29 @@ Role: Developer of this CampusQuery AI project"""
         return ask_ai(question)
 
 
-# ---------- AI FALLBACK (OpenAI — replaced) ----------
+# ---------- AI FALLBACK (Groq only — no OpenAI key needed) ----------
 def ask_ai(question):
-
-    api_key = os.getenv("OPENAI_API_KEY")
-
-    if not api_key:
-        return "AI service is not configured yet. Please use the college and student FAQ questions."
-
+    context = get_context(question)
     try:
-        client = OpenAI(api_key=api_key)
-
-        response = client.responses.create(
-            model="gpt-5-mini",
-            input=f"""
-You are a helpful college student assistant.
-
-Answer the student's question clearly and simply.
-
-The student may ask about:
-- Python
-- Java
-- DBMS
-- SQL
-- Computer Networks
-- Artificial Intelligence
-- Machine Learning
-- HTML
-- CSS
-- Programming
-- General academic topics
-
-Student question:
-{question}
-"""
+        response = client.chat.completions.create(
+            model="openai/gpt-oss-120b",
+            messages=[
+                {
+                    "role": "system",
+                    "content": (
+                        "You are a helpful assistant for Sindhi College. "
+                        "Answer the question using ONLY the context below. "
+                        "If the answer is not in the context, reply exactly: "
+                        "'I do not have that information.'\n\n"
+                        f"Context:\n{context}"
+                    )
+                },
+                {"role": "user", "content": question}
+            ]
         )
-
-        return response.output_text
-
+        return response.choices[0].message.content
     except Exception:
-        return "The AI service is currently unavailable. Please try again later."
+        return "Sorry, I could not reach the AI service right now."
 
 
 # Test chatbot in PowerShell
