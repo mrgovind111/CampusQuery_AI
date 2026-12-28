@@ -204,6 +204,9 @@ Key Staff:
 The college has experienced professors, associate professors, and assistant professors across departments including Commerce, Computer Science, Management, Arts, and Sciences."""
 
     # ---------- STUDENT FAQ ----------
+    elif "even semester" in q or ("semester" in q and "start" in q) or "january" in q or "jan" in q:
+        last_topic = "academic"
+        return "The even semester starts at the end of January."
     elif "python" in q:
         last_topic = "python"
         return "Python is a high-level programming language used for developing applications, websites, automation and data analysis."
