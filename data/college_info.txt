@@ -44,58 +44,6 @@ Designation: Chief Librarian
 Qualifications: MLISC, MA, M.Phil
 
 
-FACULTY AND STAFF LIST
-----------------------
-1. Dr. Asha N - Principal - M.Com, MBA, M.Phil, Ph.D
-2. Dr. Sashikala U - Vice Principal & HOD (BBA) - MBA, PGDHRM, Ph.D
-3. Mr. Devaraju S - Chief Librarian - MLISC, MA, M.Phil
-4. Dr. Rajdeep Manwani - Research Head - MBA, M.Com, M.Phil, Ph.D
-5. Prof. Radhika E. K. - HOD (Computer Science & Electronics / BCA) & Associate Professor - MS (IT), (Ph.D)
-6. Prof. Priya Hari - HOD (BCA) & Associate Professor - MCA
-7. Prof. Hemalatha R. - Faculty (Computer Science) & IQAC Coordinator - MCA, M.Phil
-8. Prof. Jayashree Tambad - HOD (Commerce) & Associate Professor - M.Com, M.Phil
-9. Dr. Kariyanna S. - HOD (Commerce) & Professor - MA, B.Ed, NET, Ph.D
-10. Prof. Vaidyesh M. A. - Associate Professor (Management / BBA) - M.Com, MBA, M.Phil, MA (Eng)
-11. Prof. Prathima R. - Assistant Professor (Management / BBA) - [Qualifications]
-12. Prof. Sharath M. - Assistant Professor (Management / BBA) - [Qualifications]
-13. Dr. K. Padmavathy - HOD (English) & Professor - MA, M.Phil, LLB, NET, Ph.D
-14. Prof. R. Raheela Roohin - Assistant Professor (English) - [Qualifications]
-15. Dr. Roopa R. Anagod - HOD (Mathematics) & Associate Professor - M.Sc, M.Phil, Ph.D
-16. Lt. Shankara B. P. - Physical Education Director & NCC Officer - M.PEd
-17. Mrs. Prameela B. R. - Physical Education Director - MPEd (Ph.D)
-18. Prof. Subrahmanya N R - Associate Professor & HOD - MA, B.Ed, Vidwath, SLET
-19. Prof. Nandini S - Associate Professor & Assistant HOD - M.Com, M.Phil
-20. Prof. Kumar E - Assistant Professor & Assistant HOD - M.Com, NET, K-SET
-
-
-DEPARTMENT HEADS (Quick Reference)
-----------------------------------
-Computer Science & Electronics / BCA:
-  - HOD: Prof. Radhika E. K.
-  - HOD: Prof. Priya Hari
-  - Faculty: Prof. Hemalatha R.
-
-Commerce:
-  - HOD: Prof. Jayashree Tambad
-  - HOD: Dr. Kariyanna S.
-
-Management (BBA):
-  - HOD: Prof. Sashikala U. (Vice Principal)
-  - Associate Professor: Prof. Vaidyesh M. A.
-  - Assistant Professor: Prof. Prathima R.
-  - Assistant Professor: Prof. Sharath M.
-
-English:
-  - HOD: Dr. K. Padmavathy
-  - Assistant Professor: Prof. R. Raheela Roohin
-
-Mathematics:
-  - HOD: Dr. Roopa R. Anagod
-
-Physical Education & NCC:
-  - Director & NCC Officer: Lt. Shankara B. P.
-  - Director: Mrs. Prameela B. R.
-
 COURSES OFFERED
 ---------------
 Undergraduate (3 years):
@@ -156,3 +104,15 @@ Class: BCA Final Year
 Academic Year: 2024-2027
 
 Govind is the developer of this CampusQuery AI project.
+
+PALLAVI DETAILS
+---------------
+Name: Pallavi
+Role: Faculty / Staff (Adjust role as needed)
+Department: Computer Science
+Qualifications: MCA, M.Phil
+Contact: pallavi@sindhicollege.com
+
+ACADEMIC CALENDAR
+-----------------
+Even semester starts at the end of January.
